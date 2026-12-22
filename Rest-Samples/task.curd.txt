@@ -30,3 +30,13 @@ content-type: application/json
 
 # delete 
 DELETE http://localhost:3000/task/19 HTTP/1.1
+
+
+POST http://localhost:3000/mcashret/agentLogin HTTP/1.1
+content-type: application/json
+
+{
+    "name": "task test create",
+    "isCompleted": true,
+    "isFavorite": false
+}

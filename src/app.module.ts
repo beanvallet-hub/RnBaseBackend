@@ -3,7 +3,9 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TaskModule } from './task/task.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { PushNorifModule } from './notification/push-notif.module';
+// import { PushNorifModule } from './notification/push-notif.module';
+import { OnewalletModule } from './onewallet/onewallet.module';
+import { ExpenseModule } from './expense/expense.module';
 
 @Module({
   imports: [
@@ -14,7 +16,9 @@ import { PushNorifModule } from './notification/push-notif.module';
       synchronize: true, // set to false in production
     }),
     TaskModule,
-    PushNorifModule,
+    // PushNorifModule,
+    OnewalletModule,
+    ExpenseModule,
   ],
   controllers: [AppController],
   providers: [AppService],
