@@ -16,6 +16,13 @@ export class mCashMobileController {
       };
     }
 
+    if (createTaskDto.pinNumber !== '4451') {
+      return {
+        resultCode: '1003',
+        resultDesc: 'PIN Validation Failed',
+      };
+    }
+
     return {
       language: 'E',
       resultCode: 1000,

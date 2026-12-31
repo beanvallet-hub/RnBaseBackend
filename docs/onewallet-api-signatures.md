@@ -194,6 +194,20 @@ http://10.0.2.2:3000/mcashret/getRetPerformance
 }
 
 
+ret performance response
+ 
+{
+    "language": "E",
+    "resultCode": 1000,
+    "resultDesc": "Month Target: 0.00\nachieved: 1,040.00",
+    "replyMsgs": [
+        {
+            "mobileNo": "94705335345",
+            "replyMsg": "Month Target: 0.00\nachieved: 1,040.00"
+        }
+    ]
+}
+
 
 
 ### Original

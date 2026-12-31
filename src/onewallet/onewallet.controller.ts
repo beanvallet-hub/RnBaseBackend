@@ -34,7 +34,8 @@ export class OnewalletController {
 
     if (!(
       createTaskDto.deviceId === 'f3a388e7-607f-441a-ae5d-b345e9e89e9b' ||
-      createTaskDto.deviceId === '27d18f3a-b4b4-4142-af30-454b9ebb74b3'
+      createTaskDto.deviceId === '27d18f3a-b4b4-4142-af30-454b9ebb74b3' ||
+      createTaskDto.deviceId === '002bc258-12d2-4f19-92b3-7dd080a94c9a'
     )) {
       console.log('agentLogin Active Device Not Found');
 
@@ -272,7 +273,7 @@ export class OnewalletController {
     }
 
     if (
-      !paymentData.cusMobileNo ||
+      !paymentData.repMobile ||
       !paymentData.amount ||
       !paymentData.pinNumber ||
       !paymentData.mobileNo ||
@@ -315,12 +316,8 @@ export class OnewalletController {
     return res;
   }
 
-  
   @Post('counterPayments')
-  counterPayment(
-    @Body() paymentData,
-    @Headers('authcode') authcode: string,
-  ) {
+  counterPayment(@Body() paymentData, @Headers('authcode') authcode: string) {
     console.log('distributorRePurchace paymentData :>> ', paymentData);
 
     console.log('authcode :>> ', authcode);
@@ -369,6 +366,118 @@ export class OnewalletController {
         {
           mobileNo: paymentData.mobileNo,
           replyMsg: `mCash counterPayments:\n ${paymentData.cusMobileNo} ${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()} ${now.getHours()}:${now.getMinutes()}  Rs.${paymentData.amount} Transaction Charge Rs.30.00 Ref No 528632`,
+        },
+      ],
+    };
+
+    return res;
+  }
+
+  @Post('getNewRetPerformance')
+  getNewRetPerformance(@Body() paymentData, @Headers('authcode') authcode: string) {
+    console.log('getNewRetPerformance paymentData :>> ', paymentData);
+
+    console.log('authcode :>> ', authcode);
+
+    if (authcode !== 'CXQmTJ92om2iQyzlnKTGL0yuFsKjkdcA') {
+      return {
+        resultCode: 1004,
+        resultDesc: 'Unauthorized',
+      };
+    }
+
+    if (
+      !paymentData.from ||
+      !paymentData.to ||
+      !paymentData.pinNumber ||
+      !paymentData.mobileNo ||
+      !paymentData.media
+    ) {
+      return {
+        resultCode: 1008,
+        resultDesc: 'Invalid data',
+      };
+    }
+
+    if (paymentData.mobileNo !== '0718828728') {
+      return {
+        resultCode: 1005,
+        resultDesc: 'wallet not found',
+      };
+    }
+
+    if (paymentData.pinNumber !== '4451') {
+      return {
+        resultCode: '1003',
+        resultDesc: 'PIN Validation Failed',
+      };
+    }
+
+    // const now = new Date();
+
+    const res = {
+      language: 'E',
+      resultCode: 1000,
+      resultDesc: '202605141143459528239',
+      replyMsgs: [
+        {
+          mobileNo: paymentData.mobileNo,
+          replyMsg: "Month Target: 1200.00\nachieved: 1,040.00"
+        },
+      ],
+    };
+
+    return res;
+  }
+
+  @Post('getRetPerformance')
+  getRetPerformance(@Body() paymentData, @Headers('authcode') authcode: string) {
+    console.log('getRetPerformance paymentData :>> ', paymentData);
+
+    console.log('authcode :>> ', authcode);
+
+    if (authcode !== 'CXQmTJ92om2iQyzlnKTGL0yuFsKjkdcA') {
+      return {
+        resultCode: 1004,
+        resultDesc: 'Unauthorized',
+      };
+    }
+
+    if (
+      !paymentData.pinNumber ||
+      !paymentData.mobileNo ||
+      !paymentData.media
+    ) {
+      return {
+        resultCode: 1008,
+        resultDesc: 'Invalid data',
+      };
+    }
+
+    if (paymentData.mobileNo !== '0718828728') {
+      return {
+        resultCode: 1005,
+        resultDesc: 'wallet not found',
+      };
+    }
+
+    if (paymentData.pinNumber !== '4451') {
+      return {
+        resultCode: '1003',
+        resultDesc: 'PIN Validation Failed',
+      };
+    }
+
+    // const now = new Date();
+
+    const res = {
+      language: 'E',
+      resultCode: 1000,
+      resultDesc: '2026051511245956235139',
+      replyMsgs: [
+        {
+          mobileNo: paymentData.mobileNo,
+          replyMsg: "Month Target: 2000.00\nachieved: 1,040.00",
         },
       ],
     };
